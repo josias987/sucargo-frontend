@@ -1,0 +1,217 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6fb;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.dashboard-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.75rem;
+  background: #fff;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.dashboard-header-empresa {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.dashboard-header-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dashboard-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dashboard-user-nombre {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1c2128;
+}
+
+.dashboard-user-rol {
+  font-size: 0.7rem;
+  color: #3457d9;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.dashboard-logout {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d7dae1;
+  border-radius: 8px;
+  background: #fff;
+  color: #3a3d42;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.dashboard-logout:hover {
+  background: #f4f6fb;
+}
+
+.dashboard-main {
+  padding: 2rem 1.75rem;
+}
+
+.dashboard-main h2 {
+  margin: 0 0 0.5rem;
+  color: #1c2128;
+}
+
+.dashboard-main p {
+  color: #6b7280;
+  margin: 0;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+  max-width: 640px;
+}
+
+.dashboard-stat-card {
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  padding: 1rem 1.1rem 1.1rem;
+  border-top: 3px solid var(--stat-color, #3457d9);
+}
+
+.dashboard-stat-valor {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1c2128;
+  line-height: 1.1;
+}
+
+.dashboard-stat-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+.dashboard-subtitle {
+  color: #6b7280;
+  margin: 0 0 0.5rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.dashboard-section {
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.dashboard-grid .dashboard-section {
+  margin-top: 0;
+}
+
+.dashboard-section h3 {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: #1c2128;
+}
+
+.dashboard-vacio {
+  color: #8a8f98;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.dashboard-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.dashboard-tabla th {
+  text-align: left;
+  color: #8a8f98;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0 0 0.5rem;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.dashboard-tabla td {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f1f2f5;
+  color: #1c2128;
+}
+
+.dashboard-estado-badge {
+  background: #eef1fd;
+  color: #3457d9;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.dashboard-alertas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dashboard-alerta-item {
+  background: #fdecec;
+  color: #b3261e;
+  font-size: 0.83rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+}
+
+.dashboard-acciones {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-accion-btn {
+  padding: 0.6rem 1rem;
+  border: 1px solid #d7dae1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c2128;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-accion-btn:hover {
+  background: #f4f6fb;
+  border-color: #3457d9;
+  color: #3457d9;
+}

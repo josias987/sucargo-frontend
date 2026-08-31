@@ -1,0 +1,341 @@
+/* SUCargo — Login
+   Paleta: morado/azul (identidad de plataforma), pensado para
+   funcionar bien sin importar la empresa distribuidora que lo use. */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --sc-ink: #181A20;
+  --sc-purple-1: #5B4FE0;
+  --sc-purple-2: #4338CA;
+  --sc-purple-dark: #372DB0;
+  --sc-steel: #6b6f76;
+  --sc-error: #B23A2E;
+  --sc-border: #E1DFDA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* FIX fondo negro a los costados:
+   Vite/CRA suelen traer estilos por defecto en index.css/App.css
+   (ej. body{background:#242424} o #root con max-width/margin).
+   Estas reglas fuerzan que html, body y #root ocupen todo el viewport
+   y usen el mismo fondo que el login, sin importar qué traiga el resto. */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #E9E6DF;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  max-width: none; /* por si el template trae max-width en #root */
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E9E6DF;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 920px;
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(20, 24, 31, 0.2);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.login-card:hover {
+  box-shadow: 0 40px 100px rgba(20, 24, 31, 0.28);
+  transform: translateY(-3px);
+}
+
+/* ---------- Panel izquierdo ---------- */
+.login-side {
+  background: linear-gradient(160deg, var(--sc-purple-1) 0%, var(--sc-purple-2) 100%);
+  color: #fff;
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-side::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  transition: transform 0.6s ease, background 0.6s ease;
+}
+
+/* la burbuja decorativa se desplaza suavemente al pasar el mouse
+   por todo el panel, dando sensación de profundidad */
+.login-side:hover::before {
+  transform: translate(-20px, 30px) scale(1.15);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.login-brand-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.login-brand-sub {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.05em;
+}
+
+.login-side-content {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.75rem;
+}
+
+.login-tagline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 300px;
+  margin: 0 0 0.75rem;
+}
+
+.login-copy {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 290px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.login-illustration {
+  margin-top: 1.75rem;
+  transition: transform 0.3s ease;
+}
+
+/* Al pasar el mouse por el panel, el camión "avanza" un poco
+   y las ruedas giran — un guiño amigable sin ser exagerado. */
+.login-side:hover .login-illustration {
+  transform: translateX(4px);
+}
+
+.login-side:hover .login-wheel {
+  animation: sc-wheel-spin 0.6s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.login-side:hover .login-truck-body {
+  animation: sc-truck-bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes sc-wheel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sc-truck-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-side:hover .login-wheel,
+  .login-side:hover .login-truck-body,
+  .login-illustration {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.login-side-footer {
+  position: relative;
+  z-index: 1;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Panel derecho: formulario ---------- */
+.login-form-panel {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-form-panel h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  color: var(--sc-ink);
+}
+
+.login-form-sub {
+  margin: 0 0 1.75rem;
+  font-size: 0.85rem;
+  color: var(--sc-steel);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3a3d42;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  margin-top: 1.1rem;
+}
+
+.login-form label:first-of-type {
+  margin-top: 0;
+}
+
+.login-form input {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #FAF9F7;
+  color: var(--sc-ink);
+  font-family: 'Inter', sans-serif;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.login-form input::placeholder {
+  color: #B7B2A4;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: var(--sc-purple-2);
+  box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.login-forgot {
+  align-self: flex-end;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sc-purple-2);
+  text-decoration: none;
+}
+
+.login-forgot:hover {
+  text-decoration: underline;
+}
+
+.login-error {
+  color: var(--sc-error);
+  font-size: 0.85rem;
+  margin: 0.85rem 0 0;
+}
+
+.login-form button {
+  margin-top: 1.6rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--sc-purple-2);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.login-form button:hover:not(:disabled) {
+  background: var(--sc-purple-dark);
+  box-shadow: 0 6px 18px rgba(67, 56, 202, 0.35);
+}
+
+.login-form button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-footnote {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: #9a978c;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .login-card {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    min-height: auto;
+  }
+  .login-side {
+    display: none;
+  }
+  .login-form-panel {
+    padding: 2.5rem 1.75rem;
+  }
+}

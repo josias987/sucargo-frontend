@@ -1,0 +1,24 @@
+.categoria-vacio {
+  color: #8a8f98;
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.categoria-lista {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.categoria-item {
+  background: #f4f6fb;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  color: #1c2128;
+}
